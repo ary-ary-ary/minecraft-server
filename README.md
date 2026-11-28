@@ -29,19 +29,17 @@ Players join with a **completely unmodified Vanilla 26.3 client** — all perfor
 2. Wait for the container to finish creating (it automatically runs `./scripts/setup.sh` to download Fabric `26.3` and all performance mods).
 
 ### 2. Start the Server & Tunnel
-Open **two terminals** inside the Codespace:
-
-**Terminal 1 — Start Minecraft Server:**
+**Option A — Single-Terminal Launcher (Recommended):**
 ```bash
-./scripts/start.sh
+./scripts/play.sh
 ```
-*(Accept the Minecraft EULA when prompted on the first run, or run `EULA=TRUE ./scripts/start.sh`.)*
+This starts `playit.gg` in the background (logs saved to `playit.log`) and launches the Minecraft server console in the foreground. When you type `stop`, it automatically shuts down the tunnel too.
 
-**Terminal 2 — Start the `playit.gg` Tunnel:**
-```bash
-./scripts/tunnel.sh
-```
-Follow the claim link printed in Terminal 2 on your first run, add a **Minecraft Java** tunnel pointing to `127.0.0.1:25565`, and share your `*.joinmc.link` address with your friend!
+**Option B — Two Separate Terminals:**
+- **Terminal 1 (Minecraft Server):** `./scripts/start.sh` *(accept the EULA when prompted on first run, or run `EULA=TRUE ./scripts/start.sh`)*
+- **Terminal 2 (`playit.gg` Tunnel):** `./scripts/tunnel.sh`
+
+On your very first run, open the `playit.gg` claim link (shown in `playit.log` or Terminal 2), add a **Minecraft Java** tunnel pointing to `127.0.0.1:25565`, and share your `*.joinmc.link` address with your friend!
 - Your friend in South Africa does **not** need a GitHub account or any mods—they just join with that address in Vanilla Minecraft `26.3`.
 - `playit.gg` uses Anycast edge servers (including South Africa), which helps keep the connection stable across regions.
 - **Recommended:** Enable the whitelist in the server console so random players can't join your tunnel address:
@@ -72,5 +70,6 @@ chunky start
 
 ## Useful Commands
 - **Check TPS & performance:** `/spark tps` or `/spark profiler start --timeout 30`
-- **Change Minecraft version:** `MC_VERSION=26.3 ./scripts/setup.sh`
+- **Update Fabric & all performance mods:** `./scripts/update.sh`
+- **Change Minecraft version:** `MC_VERSION=26.3 ./scripts/update.sh`
 - **Override RAM:** `MC_RAM=6G ./scripts/start.sh`
