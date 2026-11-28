@@ -32,6 +32,9 @@ if [ ! -x "$PLAYIT_BIN" ]; then
   chmod +x "$PLAYIT_BIN"
 fi
 
+# Stop any lingering playit instance from an earlier run
+pkill -f "$PLAYIT_BIN" 2>/dev/null || true
+
 if [ -n "${PLAYIT_SECRET:-}" ]; then
   printf '%s' "$PLAYIT_SECRET" > "$SECRET_FILE"
   chmod 600 "$SECRET_FILE"

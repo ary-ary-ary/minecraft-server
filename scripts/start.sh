@@ -34,14 +34,15 @@ if [ ! -f "eula.txt" ] || ! grep -qi "eula=true" "eula.txt"; then
 fi
 
 # Auto-tune RAM based on host memory unless MC_RAM is explicitly set
+# Leave headroom for VS Code Server, C2ME off-heap buffers, and OS
 if [ -z "${MC_RAM:-}" ]; then
   TOTAL_MB="$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 8192)"
   if [ "$TOTAL_MB" -ge 14000 ]; then
-    MC_RAM="10G"
+    MC_RAM="8G"
   elif [ "$TOTAL_MB" -ge 7000 ]; then
-    MC_RAM="5G"
+    MC_RAM="4G"
   else
-    MC_RAM="3G"
+    MC_RAM="2G"
   fi
 fi
 
@@ -52,7 +53,6 @@ exec java \
   -Xms"$MC_RAM" -Xmx"$MC_RAM" \
   -XX:+UseCompactObjectHeaders \
   -XX:+UseG1GC \
-  -XX:+AlwaysPreTouch \
   -XX:+DisableExplicitGC \
   -XX:+PerfDisableSharedMem \
   -XX:+UnlockExperimentalVMOptions \
