@@ -1,9 +1,9 @@
 # Server binaries & runtime caches
 server/*.jar
+server/.fabric/
 server/cache/
 server/libraries/
 server/versions/
-server/bundler/
 server/logs/
 server/crash-reports/
 
@@ -12,11 +12,10 @@ server/world/
 server/world_nether/
 server/world_the_end/
 
-# Plugin jars & generated plugin data
-server/plugins/*.jar
-server/plugins/spark/
-server/plugins/Chunky/
-server/plugins/bStats/
+# Mod jars & generated mod data
+server/mods/*.jar
+server/config/spark/
+server/config/chunky/
 
 # Instance-specific state & EULA
 server/eula.txt

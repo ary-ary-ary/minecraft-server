@@ -1,15 +1,21 @@
-# Minecraft Vanilla Server (PaperMC + GitHub Codespaces)
+# Minecraft 26.3 Vanilla Server (Fabric + Performance Mods on GitHub Codespaces)
 
-A lag-free, super smooth **Vanilla Minecraft** server setup designed to run **on-demand in GitHub Codespaces (Free Plan)** and shut down cleanly when you're done playing.
+A lag-free, 100% **Vanilla Minecraft 26.3** server setup designed to run **on-demand in GitHub Codespaces (Free Plan)** and shut down cleanly when you're done playing.
+
+Players join with a **completely unmodified Vanilla 26.3 client** — all performance mods run server-side only.
 
 ## What's Included
-- **PaperMC (Java 21):** High-performance drop-in vanilla server core (players join with a normal vanilla client).
-- **Aikar's G1GC Flags:** Auto-tuned RAM allocation (`5G` on 8 GB Codespaces, `10G` on 16 GB) for stutter-free garbage collection.
-- **Tuned Vanilla Configs:**
-  - `view-distance=10`, `simulation-distance=6` (smooth visuals without wasting CPU on far-away ticks)
-  - `ALTERNATE_CURRENT` redstone, optimized explosions, smart entity activation ranges, and item merging
-  - `prevent-moving-into-unloaded-chunks: true` to stop elytra/chunk-loading lag spikes
-- **Spark & Chunky Plugins:** Auto-downloaded on setup for lag profiling and world pre-generation.
+- **Fabric Server (`26.3`, Java 25):** 100% vanilla mechanics and farm parity.
+- **Server-Side Performance Mods (auto-downloaded):**
+  - **Lithium** — Optimizes game physics, mob AI, and block ticking without changing vanilla behavior.
+  - **FerriteCore** — Cuts memory usage significantly (ideal for 8 GB Codespaces).
+  - **Krypton** — Optimizes Minecraft's Netty network stack for smoother cross-region play.
+  - **C2ME** — Multi-threaded chunk generation and disk I/O.
+  - **ScalableLux** — Fast multi-threaded lighting engine.
+  - **Chunky** — World pre-generation.
+  - **Spark** — Live TPS and CPU/memory profiler.
+- **Java 25 + Tuned G1GC Flags (`-XX:+UseCompactObjectHeaders`):** Auto-tuned RAM allocation (`5G` on 8 GB Codespaces, `10G` on 16 GB).
+- **Tuned `server.properties`:** `view-distance=10`, `simulation-distance=6`, `sync-chunk-writes=false`, `network-compression-threshold=256`.
 - **`playit.gg` Tunnel Script:** Exposes port `25565` from Codespaces so you and your friends can join from anywhere.
 
 ---
@@ -20,7 +26,7 @@ A lag-free, super smooth **Vanilla Minecraft** server setup designed to run **on
 1. On GitHub, click **Code** → **Codespaces** → **`...`** → **New with options...**.
    - **Region:** Pick **Europe West** if you are playing from **India + South Africa** (this gives both of you balanced ~140–170ms ping instead of ~250ms+ on US servers).
    - **Machine type:** 2-core / 8 GB is included on GitHub Free (**120 core-hours/month** = 60 hours/month on 2-core, plus **15 GB free storage**).
-2. Wait for the container to finish creating (it automatically runs `./scripts/setup.sh` to download PaperMC, Spark, and Chunky).
+2. Wait for the container to finish creating (it automatically runs `./scripts/setup.sh` to download Fabric `26.3` and all performance mods).
 
 ### 2. Start the Server & Tunnel
 Open **two terminals** inside the Codespace:
@@ -36,7 +42,7 @@ Open **two terminals** inside the Codespace:
 ./scripts/tunnel.sh
 ```
 Follow the claim link printed in Terminal 2 on your first run, add a **Minecraft Java** tunnel pointing to `127.0.0.1:25565`, and share your `*.joinmc.link` address with your friend!
-- Your friend in South Africa does **not** need a GitHub account—they just join with that address in Minecraft Java.
+- Your friend in South Africa does **not** need a GitHub account or any mods—they just join with that address in Vanilla Minecraft `26.3`.
 - `playit.gg` uses Anycast edge servers (including South Africa), which helps keep the connection stable across regions.
 - **Recommended:** Enable the whitelist in the server console so random players can't join your tunnel address:
   ```text
@@ -66,5 +72,5 @@ chunky start
 
 ## Useful Commands
 - **Check TPS & performance:** `/spark tps` or `/spark profiler start --timeout 30`
-- **Change Minecraft version:** `MC_VERSION=1.21.4 ./scripts/setup.sh`
+- **Change Minecraft version:** `MC_VERSION=26.3 ./scripts/setup.sh`
 - **Override RAM:** `MC_RAM=6G ./scripts/start.sh`

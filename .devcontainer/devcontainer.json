@@ -1,6 +1,12 @@
 {
-  "name": "Minecraft Vanilla (PaperMC) - Codespaces",
-  "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  "name": "Minecraft 26.3 Vanilla+Perf (Fabric) - Codespaces",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "jdkDistro": "tem"
+    }
+  },
   "hostRequirements": {
     "cpus": 2,
     "memory": "8gb",

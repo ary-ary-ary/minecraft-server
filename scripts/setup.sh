@@ -3,37 +3,42 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_DIR="$ROOT_DIR/server"
-PLUGINS_DIR="$SERVER_DIR/plugins"
-MC_VERSION="${MC_VERSION:-1.21.4}"
+MODS_DIR="$SERVER_DIR/mods"
+MC_VERSION="${MC_VERSION:-26.3}"
 
-mkdir -p "$SERVER_DIR" "$PLUGINS_DIR"
+mkdir -p "$SERVER_DIR" "$MODS_DIR"
 
-echo "==> Checking PaperMC ($MC_VERSION)..."
-if [ ! -f "$SERVER_DIR/paper.jar" ]; then
-  PAPER_BUILD="$(curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$MC_VERSION/builds" | python3 -c "
+echo "==> Checking Fabric Server ($MC_VERSION)..."
+if [ ! -f "$SERVER_DIR/fabric-server.jar" ]; then
+  LOADER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/loader/${MC_VERSION}" | python3 -c "
 import sys, json
 data = json.load(sys.stdin)
-builds = [b for b in data['builds'] if b.get('channel') == 'default'] or data['builds']
-print(builds[-1]['build'])
+stable = [d for d in data if d['loader'].get('stable', False)] or data
+print(stable[0]['loader']['version'])
 ")"
-  PAPER_JAR="paper-${MC_VERSION}-${PAPER_BUILD}.jar"
-  PAPER_URL="https://api.papermc.io/v2/projects/paper/versions/${MC_VERSION}/builds/${PAPER_BUILD}/downloads/${PAPER_JAR}"
-  echo "==> Downloading $PAPER_JAR..."
-  curl -fL "$PAPER_URL" -o "$SERVER_DIR/paper.jar"
+  INSTALLER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/installer" | python3 -c "
+import sys, json
+data = json.load(sys.stdin)
+stable = [d for d in data if d.get('stable', False)] or data
+print(stable[0]['version'])
+")"
+  FABRIC_URL="https://meta.fabricmc.net/v2/versions/loader/${MC_VERSION}/${LOADER_VERSION}/${INSTALLER_VERSION}/server/jar"
+  echo "==> Downloading Fabric server ($MC_VERSION, loader $LOADER_VERSION, installer $INSTALLER_VERSION)..."
+  curl -fL "$FABRIC_URL" -o "$SERVER_DIR/fabric-server.jar"
 else
-  echo "    paper.jar already exists, skipping."
+  echo "    fabric-server.jar already exists, skipping."
 fi
 
-download_modrinth_plugin() {
+download_modrinth_mod() {
   local slug="$1"
   local out_name="$2"
-  if [ -f "$PLUGINS_DIR/$out_name" ]; then
+  if [ -f "$MODS_DIR/$out_name" ]; then
     echo "    $out_name already exists, skipping."
     return 0
   fi
-  echo "==> Downloading $slug plugin from Modrinth..."
+  echo "==> Downloading $slug ($MC_VERSION) from Modrinth..."
   local url
-  url="$(curl -fsSL "https://api.modrinth.com/v2/project/${slug}/version?loaders=%5B%22paper%22%2C%22purpur%22%2C%22spigot%22%2C%22bukkit%22%5D" | python3 -c "
+  url="$(curl -fsSL "https://api.modrinth.com/v2/project/${slug}/version?loaders=%5B%22fabric%22%5D" | python3 -c "
 import sys, json
 versions = json.load(sys.stdin)
 mc = '${MC_VERSION}'
@@ -41,17 +46,22 @@ for v in versions:
     if mc in v.get('game_versions', []):
         print(v['files'][0]['url'])
         sys.exit(0)
-if versions:
-    print(versions[0]['files'][0]['url'])
-")"
+")" || true
   if [ -n "$url" ]; then
-    curl -fL "$url" -o "$PLUGINS_DIR/$out_name"
+    curl -fL "$url" -o "$MODS_DIR/$out_name"
   else
-    echo "    Warning: Could not find download URL for $slug"
+    echo "    Warning: No $MC_VERSION Fabric build found for $slug"
   fi
 }
 
-download_modrinth_plugin "spark" "spark.jar"
-download_modrinth_plugin "chunky" "Chunky.jar"
+# Server-side only performance & utility mods (players join with a 100% vanilla client)
+download_modrinth_mod "fabric-api"    "fabric-api.jar"
+download_modrinth_mod "lithium"       "lithium.jar"
+download_modrinth_mod "ferrite-core"  "ferrite-core.jar"
+download_modrinth_mod "krypton"       "krypton.jar"
+download_modrinth_mod "c2me-fabric"   "c2me-fabric.jar"
+download_modrinth_mod "scalablelux"   "scalablelux.jar"
+download_modrinth_mod "chunky"        "chunky.jar"
+download_modrinth_mod "spark"         "spark.jar"
 
 echo "==> Setup complete! Run ./scripts/start.sh to start the server."

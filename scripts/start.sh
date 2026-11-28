@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_DIR="$ROOT_DIR/server"
 
-if [ ! -f "$SERVER_DIR/paper.jar" ]; then
-  echo "==> paper.jar not found. Running setup first..."
+if [ ! -f "$SERVER_DIR/fabric-server.jar" ]; then
+  echo "==> fabric-server.jar not found. Running setup first..."
   "$ROOT_DIR/scripts/setup.sh"
 fi
 
@@ -38,30 +38,25 @@ if [ -z "${MC_RAM:-}" ]; then
   fi
 fi
 
-echo "==> Starting PaperMC with ${MC_RAM} RAM (Aikar's G1GC Flags)..."
+echo "==> Starting Fabric 26.3 with ${MC_RAM} RAM (Java 25 + CompactObjectHeaders + G1GC)..."
 echo "==> IMPORTANT: Type 'stop' in this console when finished so the world saves cleanly!"
 
-# Aikar's Flags for smooth, low-pause garbage collection
 exec java \
   -Xms"$MC_RAM" -Xmx"$MC_RAM" \
+  -XX:+UseCompactObjectHeaders \
   -XX:+UseG1GC \
-  -XX:+ParallelRefProcEnabled \
-  -XX:MaxGCPauseMillis=200 \
-  -XX:+UnlockExperimentalVMOptions \
-  -XX:+DisableExplicitGC \
   -XX:+AlwaysPreTouch \
+  -XX:+DisableExplicitGC \
+  -XX:+PerfDisableSharedMem \
+  -XX:+UnlockExperimentalVMOptions \
+  -XX:G1HeapRegionSize=8M \
   -XX:G1NewSizePercent=30 \
   -XX:G1MaxNewSizePercent=40 \
-  -XX:G1HeapRegionSize=8M \
-  -XX:G1ReservePercent=20 \
-  -XX:G1HeapWastePercent=5 \
   -XX:G1MixedGCCountTarget=4 \
-  -XX:InitiatingHeapOccupancyPercent=15 \
   -XX:G1MixedGCLiveThresholdPercent=90 \
   -XX:G1RSetUpdatingPauseTimePercent=5 \
-  -XX:SurvivorRatio=32 \
-  -XX:+PerfDisableSharedMem \
+  -XX:G1ReservePercent=20 \
+  -XX:InitiatingHeapOccupancyPercent=15 \
   -XX:MaxTenuringThreshold=1 \
-  -Dusing.aikars.flags=https://mcflags.emc.gs \
-  -Daikars.new.flags=true \
-  -jar paper.jar --nogui
+  -XX:SurvivorRatio=32 \
+  -jar fabric-server.jar nogui
