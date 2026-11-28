@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="$ROOT_DIR/bin"
 PLAYIT_BIN="$BIN_DIR/playit"
+SECRET_FILE="$HOME/.config/playit_gg/secret"
 
 mkdir -p "$BIN_DIR" "$HOME/.config/playit_gg"
 
@@ -31,5 +32,19 @@ if [ ! -x "$PLAYIT_BIN" ]; then
   chmod +x "$PLAYIT_BIN"
 fi
 
-echo "==> Starting playit.gg tunnel (point it to 127.0.0.1:25565 for Minecraft Java)..."
-exec "$PLAYIT_BIN"
+if [ -n "${PLAYIT_SECRET:-}" ]; then
+  printf '%s' "$PLAYIT_SECRET" > "$SECRET_FILE"
+  chmod 600 "$SECRET_FILE"
+fi
+
+if [ -s "$SECRET_FILE" ]; then
+  SECRET="$(cat "$SECRET_FILE")"
+  echo "==> Starting playit.gg tunnel using saved secret..."
+  exec "$PLAYIT_BIN" --secret "$SECRET"
+else
+  echo "==> No playit.gg secret found yet."
+  echo "    1. On playit.gg, go back to 'Integration Choice' and click 'Docker' to get your SECRET_KEY."
+  echo "    2. Run: PLAYIT_SECRET=your_secret_key ./scripts/play.sh"
+  echo "    (It will be saved automatically for future runs.)"
+  exec "$PLAYIT_BIN"
+fi
