@@ -5,10 +5,15 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="$ROOT_DIR/bin"
 PLAYIT_BIN="$BIN_DIR/playit"
 
-mkdir -p "$BIN_DIR"
+mkdir -p "$BIN_DIR" "$HOME/.config/playit_gg"
+
+# Ensure /run/playit exists for playitd 2.x IPC socket inside containers without systemd
+if [ ! -d /run/playit ]; then
+  sudo mkdir -p /run/playit && sudo chown "$USER:$USER" /run/playit
+fi
 
 if [ ! -x "$PLAYIT_BIN" ]; then
-  echo "==> Downloading playit.gg agent for Linux x86_64..."
+  echo "==> Downloading playit.gg agent for Linux..."
   ARCH="$(uname -m)"
   case "$ARCH" in
     x86_64|amd64)

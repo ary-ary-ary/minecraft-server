@@ -9,6 +9,13 @@ if [ ! -f "$SERVER_DIR/fabric-server.jar" ]; then
   "$ROOT_DIR/scripts/setup.sh"
 fi
 
+JAVA_MAJOR="$(java -version 2>&1 | awk -F'"' '/version/ {print $2}' | cut -d. -f1)"
+if [ "${JAVA_MAJOR:-0}" -lt 25 ]; then
+  echo "ERROR: Minecraft 26.3 requires Java 25, but found Java ${JAVA_MAJOR:-unknown}."
+  echo "In GitHub Codespaces, press Ctrl+Shift+P -> 'Codespaces: Rebuild Container' (or create a fresh Codespace)."
+  exit 1
+fi
+
 cd "$SERVER_DIR"
 
 if [ ! -f "eula.txt" ] || ! grep -qi "eula=true" "eula.txt"; then
@@ -38,7 +45,7 @@ if [ -z "${MC_RAM:-}" ]; then
   fi
 fi
 
-echo "==> Starting Fabric 26.3 with ${MC_RAM} RAM (Java 25 + CompactObjectHeaders + G1GC)..."
+echo "==> Starting Fabric 26.3 with ${MC_RAM} RAM (Java ${JAVA_MAJOR} + CompactObjectHeaders + G1GC)..."
 echo "==> IMPORTANT: Type 'stop' in this console when finished so the world saves cleanly!"
 
 exec java \
