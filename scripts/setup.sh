@@ -8,20 +8,15 @@ MC_VERSION="${MC_VERSION:-26.3}"
 
 mkdir -p "$SERVER_DIR" "$MODS_DIR"
 
+if ! command -v jq >/dev/null 2>&1; then
+  echo "==> Installing jq..."
+  sudo apt-get update -qq && sudo apt-get install -y -qq jq >/dev/null
+fi
+
 echo "==> Checking Fabric Server ($MC_VERSION)..."
 if [ ! -f "$SERVER_DIR/fabric-server.jar" ]; then
-  LOADER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/loader/${MC_VERSION}" | python3 -c "
-import sys, json
-data = json.load(sys.stdin)
-stable = [d for d in data if d['loader'].get('stable', False)] or data
-print(stable[0]['loader']['version'])
-")"
-  INSTALLER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/installer" | python3 -c "
-import sys, json
-data = json.load(sys.stdin)
-stable = [d for d in data if d.get('stable', False)] or data
-print(stable[0]['version'])
-")"
+  LOADER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/loader/${MC_VERSION}" | jq -r '([.[] | select(.loader.stable == true)] | .[0].loader.version) // .[0].loader.version')"
+  INSTALLER_VERSION="$(curl -fsSL "https://meta.fabricmc.net/v2/versions/installer" | jq -r '([.[] | select(.stable == true)] | .[0].version) // .[0].version')"
   FABRIC_URL="https://meta.fabricmc.net/v2/versions/loader/${MC_VERSION}/${LOADER_VERSION}/${INSTALLER_VERSION}/server/jar"
   echo "==> Downloading Fabric server ($MC_VERSION, loader $LOADER_VERSION, installer $INSTALLER_VERSION)..."
   curl -fL "$FABRIC_URL" -o "$SERVER_DIR/fabric-server.jar"
@@ -38,15 +33,7 @@ download_modrinth_mod() {
   fi
   echo "==> Downloading $slug ($MC_VERSION) from Modrinth..."
   local url
-  url="$(curl -fsSL "https://api.modrinth.com/v2/project/${slug}/version?loaders=%5B%22fabric%22%5D" | python3 -c "
-import sys, json
-versions = json.load(sys.stdin)
-mc = '${MC_VERSION}'
-for v in versions:
-    if mc in v.get('game_versions', []):
-        print(v['files'][0]['url'])
-        sys.exit(0)
-")" || true
+  url="$(curl -fsSL "https://api.modrinth.com/v2/project/${slug}/version?loaders=%5B%22fabric%22%5D" | jq -r --arg mc "$MC_VERSION" '[.[] | select(.game_versions | index($mc))] | .[0].files[0].url // empty')" || true
   if [ -n "$url" ]; then
     curl -fL "$url" -o "$MODS_DIR/$out_name"
   else
