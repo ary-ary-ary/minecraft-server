@@ -1,0 +1,34 @@
+# Server binaries & runtime caches
+server/*.jar
+server/cache/
+server/libraries/
+server/versions/
+server/bundler/
+server/logs/
+server/crash-reports/
+
+# World data (persists in Codespace volume; do not bloat git)
+server/world/
+server/world_nether/
+server/world_the_end/
+
+# Plugin jars & generated plugin data
+server/plugins/*.jar
+server/plugins/spark/
+server/plugins/Chunky/
+server/plugins/bStats/
+
+# Instance-specific state & EULA
+server/eula.txt
+server/usercache.json
+server/usernamecache.json
+server/ops.json
+server/whitelist.json
+server/banned-ips.json
+server/banned-players.json
+server/session.lock
+
+# Tunnel & local tools
+.playit/
+bin/
+*.log
