@@ -17,8 +17,6 @@ Players join with a **completely unmodified Vanilla 26.3 client** — all perfor
   - **Alternate Current** — Ultra-fast redstone dust updates.
   - **Clumps & Get It Together, Drops!** — Merges XP orbs and item drops to prevent farm lag.
   - **Packet Fixer** — Prevents large-packet disconnect errors over tunnels.
-  - **TabTPS** — Live TPS, MSPT, and per-player ping display (`/tabtps`).
-  - **SkinRestorer** — Restores player skins in `online-mode=false`.
   - **Chunky & Spark** — World pre-generation and live TPS/CPU/memory profiler.
 - **Java 25 + Tuned G1GC Flags (`-XX:+UseCompactObjectHeaders`):** Auto-tuned RAM allocation (`5G` on 8 GB Codespaces, `10G` on 16 GB).
 - **Tuned `server.properties`:** `view-distance=10`, `simulation-distance=6`, `sync-chunk-writes=false`, `network-compression-threshold=256`.
