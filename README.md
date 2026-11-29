@@ -20,7 +20,7 @@ Players join with a **completely unmodified Vanilla 26.3 client** — all perfor
   - **Debugify** — Patches vanilla Minecraft server bugs.
   - **FallingTree** — Chop down entire trees by breaking the bottom log.
   - **Universal Graves** — Saves your items in a grave on death instead of despawning.
-  - **Tectonic + Terralith** — Massive realistic terrain and ~100 new biomes (vanilla blocks only).
+  - **Terralith** — ~100 new biomes using vanilla blocks only.
   - **Chunky & Spark** — World pre-generation and live TPS/CPU/memory profiler.
 - **Java 25 + Tuned G1GC Flags (`-XX:+UseCompactObjectHeaders`):** Auto-tuned RAM allocation (`5G` on 8 GB Codespaces, `10G` on 16 GB).
 - **Tuned `server.properties`:** `view-distance=10`, `simulation-distance=6`, `sync-chunk-writes=false`, `network-compression-threshold=256`.
