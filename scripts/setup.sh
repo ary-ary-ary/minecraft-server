@@ -43,6 +43,7 @@ download_modrinth_mod() {
 
 # Server-side only performance, network/ping & utility mods (players join with a 100% vanilla client)
 download_modrinth_mod "fabric-api"            "fabric-api.jar"
+download_modrinth_mod "forge-config-api-port" "forge-config-api-port.jar"
 download_modrinth_mod "polymer"               "polymer.jar"
 download_modrinth_mod "lithostitched"         "lithostitched.jar"
 download_modrinth_mod "lithium"               "lithium.jar"
