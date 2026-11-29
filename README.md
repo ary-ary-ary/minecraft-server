@@ -17,6 +17,7 @@ Players join with a **completely unmodified Vanilla 26.3 client** — all perfor
   - **Alternate Current** — Ultra-fast redstone dust updates.
   - **Clumps & Get It Together, Drops!** — Merges XP orbs and item drops to prevent farm lag.
   - **Packet Fixer** — Prevents large-packet disconnect errors over tunnels.
+  - **Let Me Despawn & LazyAI** — Prevents item-holding mobs from clogging mob caps and reduces idle mob AI overhead.
   - **Debugify** — Patches vanilla Minecraft server bugs.
   - **FallingTree** — Chop down entire trees by breaking the bottom log.
   - **Universal Graves** — Saves your items in a grave on death instead of despawning.
