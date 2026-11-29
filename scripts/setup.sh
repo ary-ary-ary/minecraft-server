@@ -41,14 +41,22 @@ download_modrinth_mod() {
   fi
 }
 
-# Server-side only performance & utility mods (players join with a 100% vanilla client)
-download_modrinth_mod "fabric-api"    "fabric-api.jar"
-download_modrinth_mod "lithium"       "lithium.jar"
-download_modrinth_mod "ferrite-core"  "ferrite-core.jar"
-download_modrinth_mod "krypton"       "krypton.jar"
-download_modrinth_mod "c2me-fabric"   "c2me-fabric.jar"
-download_modrinth_mod "scalablelux"   "scalablelux.jar"
-download_modrinth_mod "chunky"        "chunky.jar"
-download_modrinth_mod "spark"         "spark.jar"
+# Server-side only performance, network/ping & utility mods (players join with a 100% vanilla client)
+download_modrinth_mod "fabric-api"            "fabric-api.jar"
+download_modrinth_mod "lithium"               "lithium.jar"
+download_modrinth_mod "ferrite-core"          "ferrite-core.jar"
+download_modrinth_mod "krypton"               "krypton.jar"
+download_modrinth_mod "c2me-fabric"           "c2me-fabric.jar"
+download_modrinth_mod "scalablelux"           "scalablelux.jar"
+download_modrinth_mod "servercore"            "servercore.jar"
+download_modrinth_mod "vmp-fabric"            "vmp-fabric.jar"
+download_modrinth_mod "alternate-current"     "alternate-current.jar"
+download_modrinth_mod "clumps"                "clumps.jar"
+download_modrinth_mod "get-it-together-drops" "get-it-together-drops.jar"
+download_modrinth_mod "packet-fixer"          "packet-fixer.jar"
+download_modrinth_mod "tabtps"                "tabtps.jar"
+download_modrinth_mod "skinrestorer"          "skinrestorer.jar"
+download_modrinth_mod "chunky"                "chunky.jar"
+download_modrinth_mod "spark"                 "spark.jar"
 
 echo "==> Setup complete! Run ./scripts/start.sh to start the server."

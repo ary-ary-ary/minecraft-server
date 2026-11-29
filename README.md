@@ -6,14 +6,20 @@ Players join with a **completely unmodified Vanilla 26.3 client** — all perfor
 
 ## What's Included
 - **Fabric Server (`26.3`, Java 25):** 100% vanilla mechanics and farm parity.
-- **Server-Side Performance Mods (auto-downloaded):**
+- **Server-Side Performance & Ping Mods (auto-downloaded):**
   - **Lithium** — Optimizes game physics, mob AI, and block ticking without changing vanilla behavior.
-  - **FerriteCore** — Cuts memory usage significantly (ideal for 8 GB Codespaces).
+  - **FerriteCore** — Cuts memory usage significantly (ideal for Codespaces).
   - **Krypton** — Optimizes Minecraft's Netty network stack for smoother cross-region play.
   - **C2ME** — Multi-threaded chunk generation and disk I/O.
   - **ScalableLux** — Fast multi-threaded lighting engine.
-  - **Chunky** — World pre-generation.
-  - **Spark** — Live TPS and CPU/memory profiler.
+  - **ServerCore** — Dynamic view/simulation distance, activation ranges, and mob-cap tuning to keep 20 TPS.
+  - **VMP (Very Many Players)** — Optimizes chunk & entity packet tracking (especially helpful at `view-distance=16`).
+  - **Alternate Current** — Ultra-fast redstone dust updates.
+  - **Clumps & Get It Together, Drops!** — Merges XP orbs and item drops to prevent farm lag.
+  - **Packet Fixer** — Prevents large-packet disconnect errors over tunnels.
+  - **TabTPS** — Live TPS, MSPT, and per-player ping display (`/tabtps`).
+  - **SkinRestorer** — Restores player skins in `online-mode=false`.
+  - **Chunky & Spark** — World pre-generation and live TPS/CPU/memory profiler.
 - **Java 25 + Tuned G1GC Flags (`-XX:+UseCompactObjectHeaders`):** Auto-tuned RAM allocation (`5G` on 8 GB Codespaces, `10G` on 16 GB).
 - **Tuned `server.properties`:** `view-distance=10`, `simulation-distance=6`, `sync-chunk-writes=false`, `network-compression-threshold=256`.
 - **`playit.gg` Tunnel Script:** Exposes port `25565` from Codespaces so you and your friends can join from anywhere.
