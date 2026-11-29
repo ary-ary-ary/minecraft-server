@@ -43,6 +43,8 @@ download_modrinth_mod() {
 
 # Server-side only performance, network/ping & utility mods (players join with a 100% vanilla client)
 download_modrinth_mod "fabric-api"            "fabric-api.jar"
+download_modrinth_mod "polymer"               "polymer.jar"
+download_modrinth_mod "lithostitched"         "lithostitched.jar"
 download_modrinth_mod "lithium"               "lithium.jar"
 download_modrinth_mod "ferrite-core"          "ferrite-core.jar"
 download_modrinth_mod "krypton"               "krypton.jar"
@@ -54,8 +56,11 @@ download_modrinth_mod "alternate-current"     "alternate-current.jar"
 download_modrinth_mod "clumps"                "clumps.jar"
 download_modrinth_mod "get-it-together-drops" "get-it-together-drops.jar"
 download_modrinth_mod "packet-fixer"          "packet-fixer.jar"
+download_modrinth_mod "debugify"              "debugify.jar"
 download_modrinth_mod "fallingtree"           "fallingtree.jar"
 download_modrinth_mod "universal-graves"      "universal-graves.jar"
+download_modrinth_mod "tectonic"              "tectonic.jar"
+download_modrinth_mod "terralith"             "terralith.jar"
 download_modrinth_mod "chunky"                "chunky.jar"
 download_modrinth_mod "spark"                 "spark.jar"
 
