@@ -54,6 +54,8 @@ download_modrinth_mod "alternate-current"     "alternate-current.jar"
 download_modrinth_mod "clumps"                "clumps.jar"
 download_modrinth_mod "get-it-together-drops" "get-it-together-drops.jar"
 download_modrinth_mod "packet-fixer"          "packet-fixer.jar"
+download_modrinth_mod "fallingtree"           "fallingtree.jar"
+download_modrinth_mod "universal-graves"      "universal-graves.jar"
 download_modrinth_mod "chunky"                "chunky.jar"
 download_modrinth_mod "spark"                 "spark.jar"
 
